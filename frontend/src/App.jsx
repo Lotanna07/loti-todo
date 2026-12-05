@@ -4,11 +4,12 @@ import Sidebar from "./components/Sidebar";
 
 const App = () => {
   const [isDark, setIsDark] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   return (
     <div
       className={`flex min-h-screen bg-bg text-text ${isDark ? "dark" : ""}`}
     >
-      <Sidebar />
+      <Sidebar isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} />
       <main className="flex-1 p-8">
         <div className="bg-card p-8 rounded-xl">
           <Home />
