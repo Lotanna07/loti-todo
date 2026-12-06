@@ -12,20 +12,20 @@ const App = () => {
   const [isOpen, setIsOpen] = useState(true);
   return (
     <div
-      className={`flex min-h-screen bg-bg text-text ${isDark ? "dark" : ""}`}
+      className={`flex min-h-screen bg-bg text-text transition-colors duration-500 ${isDark ? "dark" : ""}`}
     >
       <Sidebar isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} />
       <main className="flex-1 p-8">
         <div className="mb-4 flex justify-end">
           <button
-            className="p-2 rounded-lg bg-card cursor-pointer"
+            className="p-2 rounded-lg bg-card cursor-pointer transition-colors duration-500"
             onClick={() => setIsDark(!isDark)}
           >
             {isDark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
         </div>
 
-        <div className="bg-card p-8 rounded-xl">
+        <div className="bg-card p-8 rounded-xl transition-colors duration-500">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/todo" element={<Todo />} />
