@@ -1,5 +1,20 @@
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import {
+  PanelLeftClose,
+  PanelLeftOpen,
+  House,
+  ListTodo,
+  Gamepad2,
+  Timer,
+} from "lucide-react";
 import { NavLink } from "react-router";
+
+const links = [
+  { to: "/", label: "Home", icon: House },
+  { to: "/todo", label: "Todo", icon: ListTodo },
+  { to: "/games", label: "Games", icon: Gamepad2 },
+  { to: "/pomodoro", label: "Pomodoro timer", icon: Timer },
+];
+
 const Sidebar = ({ isOpen, onToggle }) => {
   if (!isOpen) {
     return (
@@ -18,18 +33,19 @@ const Sidebar = ({ isOpen, onToggle }) => {
       <h2 className="text-2xl font-bold">Loti's Todo</h2>
       <nav className="mt-8">
         <ul>
-          <li>
-            <NavLink to="/">Home</NavLink>
-          </li>
-          <li>
-            <NavLink to="/todo">Todo</NavLink>
-          </li>
-          <li>
-            <NavLink to="/games">Games</NavLink>
-          </li>
-          <li>
-            <NavLink to="/pomodoro">Pomodoro timer</NavLink>
-          </li>
+          {links.map((link) => (
+            <li key={link.to}>
+              <NavLink
+                to={link.to}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-4 py-2 rounded-lg ${isActive ? "bg-bg font-bold" : ""}`
+                }
+              >
+                <link.icon size={20} />
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
     </aside>

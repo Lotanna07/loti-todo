@@ -1,10 +1,11 @@
 import { useState } from "react";
-import Home from "./pages/Home";
-import Sidebar from "./components/Sidebar";
+import { Moon, Sun } from "lucide-react";
 import { Routes, Route } from "react-router";
+import Home from "./pages/Home";
 import Todo from "./pages/Todo";
 import Games from "./pages/Games";
 import Pomodoro from "./pages/Pomodoro";
+import Sidebar from "./components/Sidebar";
 
 const App = () => {
   const [isDark, setIsDark] = useState(false);
@@ -15,6 +16,15 @@ const App = () => {
     >
       <Sidebar isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} />
       <main className="flex-1 p-8">
+        <div className="mb-4 flex justify-end">
+          <button
+            className="p-2 rounded-lg bg-card cursor-pointer"
+            onClick={() => setIsDark(!isDark)}
+          >
+            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+        </div>
+
         <div className="bg-card p-8 rounded-xl">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -22,12 +32,6 @@ const App = () => {
             <Route path="/games" element={<Games />} />
             <Route path="/pomodoro" element={<Pomodoro />} />
           </Routes>
-          <button
-            className="mt-6 px-4 py-2 rounded-lg bg-bg cursor-pointer"
-            onClick={() => setIsDark(!isDark)}
-          >
-            {isDark ? "Light mode" : "Dark mode"}
-          </button>
         </div>
       </main>
     </div>
