@@ -9,7 +9,7 @@ import Sidebar from "./components/Sidebar";
 
 const App = () => {
   const [isDark, setIsDark] = useState(false);
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <div
       className={`flex min-h-screen bg-bg text-text transition-colors duration-500 ${isDark ? "dark" : ""}`}
