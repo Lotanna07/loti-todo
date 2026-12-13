@@ -17,4 +17,25 @@
   --color-card: var(--card);
   --color-text: var(--text);
 }
+@keyframes background-shift {
+  0%,
+  100% {
+    background-color: hsl(0 0% 87%);
+    color: hsl(0 0% 20%);
+  }
+  50% {
+    background-color: hsl(0 0% 8%);
+    color: hsl(0 0% 80%);
+  }
+}
+
+.welcome-shift {
+  animation: background-shift 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-shift {
+    animation: none;
+  }
+}
 
