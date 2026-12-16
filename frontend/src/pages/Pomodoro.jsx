@@ -1,13 +1,22 @@
 import { useState, useEffect } from "react";
 
-const DEFAULT_MINUTES = 25;
+const DEFAULTS = { focus: 25, break: 5 };
+
+const toSeconds = (text, fallbackMinutes) =>
+  (Number(text) > 0 ? Number(text) : fallbackMinutes) * 60;
 
 const Pomodoro = () => {
-  const [secondsLeft, setSecondsLeft] = useState(DEFAULT_MINUTES * 60);
+  const [mode, setMode] = useState("focus");
+  const [secondsLeft, setSecondsLeft] = useState(DEFAULTS.focus * 60);
   const [isRunning, setIsRunning] = useState(false);
-  const [focusMinutes, setFocusMinutes] = useState(String(DEFAULT_MINUTES));
+  const [focusMinutes, setFocusMinutes] = useState(String(DEFAULTS.focus));
+  const [breakMinutes, setBreakMinutes] = useState(String(DEFAULTS.break));
 
   const isActive = isRunning && secondsLeft > 0;
+
+  const minutesText = mode === "focus" ? focusMinutes : breakMinutes;
+  const setMinutesText = mode === "focus" ? setFocusMinutes : setBreakMinutes;
+  const chosenSeconds = toSeconds(minutesText, DEFAULTS[mode]);
 
   useEffect(() => {
     if (!isActive) return;
@@ -19,15 +28,19 @@ const Pomodoro = () => {
     return () => clearInterval(id);
   }, [isActive]);
 
-  const chosenSeconds =
-    Number(focusMinutes) > 0 ? Number(focusMinutes) * 60 : DEFAULT_MINUTES * 60;
-
   const handleMinutesChange = (e) => {
     const value = e.target.value;
-    setFocusMinutes(value);
+    setMinutesText(value);
     if (Number(value) > 0) {
       setSecondsLeft(Number(value) * 60);
     }
+  };
+
+  const switchMode = (newMode) => {
+    const text = newMode === "focus" ? focusMinutes : breakMinutes;
+    setMode(newMode);
+    setIsRunning(false);
+    setSecondsLeft(toSeconds(text, DEFAULTS[newMode]));
   };
 
   const minutes = Math.floor(secondsLeft / 60);
@@ -37,13 +50,27 @@ const Pomodoro = () => {
     <div>
       <h1 className="text-5xl font-bold">Pomodoro</h1>
 
+      <div className="mt-6 flex gap-3">
+        {["focus", "break"].map((m) => (
+          <button
+            key={m}
+            onClick={() => switchMode(m)}
+            className={`px-4 py-2 rounded-lg cursor-pointer capitalize ${
+              mode === m ? "bg-bg font-bold" : ""
+            }`}
+          >
+            {m}
+          </button>
+        ))}
+      </div>
+
       <label className="mt-6 block">
-        Minutes
+        {mode === "focus" ? "Focus" : "Break"} minutes
         <input
           type="number"
           min="1"
           max="180"
-          value={focusMinutes}
+          value={minutesText}
           onChange={handleMinutesChange}
           disabled={isActive}
           className="ml-3 w-24 px-3 py-2 rounded-lg bg-bg"
