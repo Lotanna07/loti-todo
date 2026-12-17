@@ -6,10 +6,12 @@ import Todo from "./pages/Todo";
 import Games from "./pages/Games";
 import Pomodoro from "./pages/Pomodoro";
 import Sidebar from "./components/Sidebar";
+import { useSession } from "./hooks/useSession";
 
 const App = () => {
   const [isDark, setIsDark] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const session = useSession();
   return (
     <div
       className={`flex min-h-screen bg-bg text-text transition-colors duration-500 ${isDark ? "dark" : ""}`}

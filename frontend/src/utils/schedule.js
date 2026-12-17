@@ -1,13 +1,23 @@
 export const buildSchedule = (totalMinutes, focusMinutes, breakMinutes) => {
+  if (totalMinutes <= 0) return [];
+  if (breakMinutes <= 0) return [{ type: "focus", minutes: totalMinutes }];
+  if (focusMinutes <= 0) return [];
+
   const segments = [];
   let remaining = totalMinutes;
 
   while (remaining > 0) {
-    const focus = Math.min(focusMinutes, remaining);
-    segments.push({ type: "focus", minutes: focus });
+    let focus = Math.min(focusMinutes, remaining);
     remaining -= focus;
 
-    if (remaining > breakMinutes) {
+    if (remaining <= breakMinutes) {
+      focus += remaining;
+      remaining = 0;
+    }
+
+    segments.push({ type: "focus", minutes: focus });
+
+    if (remaining > 0) {
       segments.push({ type: "break", minutes: breakMinutes });
       remaining -= breakMinutes;
     }
@@ -15,5 +25,3 @@ export const buildSchedule = (totalMinutes, focusMinutes, breakMinutes) => {
 
   return segments;
 };
-
-console.log(buildSchedule(120, 25, 5));
