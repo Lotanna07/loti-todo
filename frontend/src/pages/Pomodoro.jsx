@@ -1,10 +1,10 @@
 import SessionSetup from "../components/SessionSetup";
 
-const Pomodoro = () => {
+const Pomodoro = ({ session }) => {
   return (
     <div>
       <h1 className="text-5xl font-bold">Pomodoro</h1>
-      <SessionSetup />
+      <SessionSetup session={session} />
     </div>
   );
 };

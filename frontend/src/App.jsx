@@ -32,7 +32,7 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/todo" element={<Todo />} />
             <Route path="/games" element={<Games />} />
-            <Route path="/pomodoro" element={<Pomodoro />} />
+            <Route path="/pomodoro" element={<Pomodoro session={session} />} />
           </Routes>
         </div>
       </main>

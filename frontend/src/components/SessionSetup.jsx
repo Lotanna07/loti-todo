@@ -2,13 +2,12 @@ import { useState } from "react";
 import { buildSchedule } from "../utils/schedule";
 import SessionTimer from "./SessionTimer";
 
-const SessionSetup = () => {
+const SessionSetup = ({ session }) => {
   const [hours, setHours] = useState("2");
   const [extraMinutes, setExtraMinutes] = useState("0");
   const [useBreaks, setUseBreaks] = useState(true);
   const [focusMinutes, setFocusMinutes] = useState("25");
   const [breakMinutes, setBreakMinutes] = useState("5");
-  const [activeSchedule, setActiveSchedule] = useState(null);
 
   const totalMinutes = Number(hours) * 60 + Number(extraMinutes);
   const breakLength = useBreaks ? Number(breakMinutes) : 0;
@@ -18,13 +17,13 @@ const SessionSetup = () => {
     breakLength,
   );
 
-  if (activeSchedule) {
+  if (session.schedule) {
     return (
       <section className="mt-10">
-        <SessionTimer schedule={activeSchedule} />
+        <SessionTimer session={session} />
         <button
           className="mt-6 px-6 py-3 rounded-lg bg-bg cursor-pointer"
-          onClick={() => setActiveSchedule(null)}
+          onClick={session.end}
         >
           End session
         </button>
@@ -110,7 +109,7 @@ const SessionSetup = () => {
 
       <button
         className="mt-6 px-6 py-3 rounded-lg bg-bg cursor-pointer"
-        onClick={() => setActiveSchedule(schedule)}
+        onClick={() => session.begin(schedule)}
         disabled={schedule.length === 0}
       >
         Begin session
